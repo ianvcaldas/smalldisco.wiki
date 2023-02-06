@@ -16,7 +16,7 @@ fastq-dump --skip-technical --readids --read-filter pass --dumpbase --split-3 --
 
 Prior to mapping, however, we should QC the reads and perform any needed adapter trimming.
 
-![](adapter_content.png)
+[[https://github.com/ianvcaldas/smalldisco/misc/adapter_content.png|]]
 
 The FastQC report shows that the reads contain the "Illumina Small RNA 3\` Adapter", which we can trim off using `cutadapt` like so:
 
