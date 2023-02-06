@@ -14,11 +14,7 @@ prefetch SRR23316511
 fastq-dump --skip-technical --readids --read-filter pass --dumpbase --split-3 --clip SRR23316511
 ```
 
-Prior to mapping, however, we should QC the reads and perform any needed adapter trimming.
-
-![adapter_content](https://github.com/ianvcaldas/smalldisco/misc/adapter_content.png)
-
-The FastQC report shows that the reads contain the "Illumina Small RNA 3\` Adapter", which we can trim off using `cutadapt` like so:
+Prior to mapping, however, we should QC the reads and perform any needed adapter trimming. Illumina Small RNA 3\` adapter sequences can be trimmed using `cutadapt` like so:
 
 ```
 cutadapt -a TGGAATTCTCGGGTGCCAAGG -o SRR23316511_cutadapt.fastq -m 10 SRR23316511_pass.fastq 
@@ -185,5 +181,5 @@ total                             7              1              1
 
 ```
 
-The tailing result will be in the `tails.tsv` file, which will list the identified 3\` tail and the number of reads for each siRNA that contain that tail modification. If there are multiple samples within the bAM directory, the sample sales will be specified in the last column.
+The tailing result will be in the `tails.tsv` file, which will list the identified 3\` tail and the number of reads for each siRNA that contain that tail modification. If there are multiple samples within the bAM directory, the sample names will be specified in the last column.
 
