@@ -98,7 +98,7 @@ conda activate smalldisco
 
 ## Run the siRNA discover step:
 
-python ~/software/smalldisco/smalldisco.py sirna -o sirna.bed -a GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.gtf BAMs/
+python smalldisco.py sirna -o sirna.bed -a GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.gtf BAMs/
 
 ```
 
@@ -118,7 +118,7 @@ total                                     7              1              1
 
 ```
 
-The main output file from this run will the BED formatted file `sirna.bed` which will include each identified siRNA with the gene name anotation as a suffix and the number of reads that support that identification of that siRNA in the last column:
+The main output file from this run will the BED formatted file `sirna.bed`, which will include all the identified siRNA across the samples within the BAMs directory with the source gene name as a suffix and the number of reads that support that identification of that siRNA in the last column.
 
 ```
 # COLS:chrom start end sirna_name score strand num_reads
@@ -163,6 +163,11 @@ Options:
   --help                          Show this message and exit.
 
 ```
+We can run the `tail` sep as follow:
+
+```
+python smalldisco.py tail -o tails.tsv -g GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna sirna.bed BAMs/
+```
 
 The `Snakemake` run details for tailing will be displayed as follows:
 
@@ -179,3 +184,6 @@ tailor_one_sample                 1              1              1
 total                             7              1              1
 
 ```
+
+The tailing result will be in the `tails.tsv` file, which will list the identified 3\` tail and the number of reads for each siRNA that contain that tail modification. If there are multiple samples within the bAM directory, the sample sales will be specified in the last column.
+
