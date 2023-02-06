@@ -1,5 +1,3 @@
-# Smalldisco vignette
-
 We demonstrate the usage of smalldisco using publicly available sRNA data for _D. melanogaster_ ovaries (SRA accession SRR23316511).
 
 ## Read QC and alignment:
