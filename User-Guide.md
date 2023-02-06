@@ -4,11 +4,10 @@ We demonstrate the usage of smalldisco using publicly available sRNA data for _D
 
 ## Read QC and alignment:
 
-Smalldisco takes alignment files in BAM format as input. Therefore, the user will first have to align their sRNA-Seq reads to a refrence genome. Here we will map sRNA-Seq reads from _Drosophila melanogaster_ ovaries the RefSeq _D. melanogaster_ assembly. We first obtain the fastq data from the SRA using the `SRA toolkit`:
+Smalldisco takes alignment files in BAM format as input. Therefore, the user will first have to align their sRNA-Seq reads to a refrence genome. Here we will map sRNA-Seq reads from _Drosophila melanogaster_ ovaries to the [_D. melanogaster_ RefSeq assembly](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/215/GCF_000001215.4_Release_6_plus_ISO1_MT/). We first obtain the fastq data from the SRA using the [SRA toolkit](https://github.com/ncbi/sra-tools).
 
+Fetch and extract the read fastq file:
 ```
-## fetch and extract the read fastq file:
-
 prefetch SRR23316511
 
 fastq-dump --skip-technical --readids --read-filter pass --dumpbase --split-3 --clip SRR23316511
@@ -20,26 +19,23 @@ Prior to mapping, however, we should QC the reads and perform any needed adapter
 cutadapt -a TGGAATTCTCGGGTGCCAAGG -o SRR23316511_cutadapt.fastq -m 10 SRR23316511_pass.fastq 
 ```
 
-Once we obtain the adapter trimmed reads, we are now ready to map the sRNA reads to the genome. We will use `hisat2` for alignment, which first require generating an index of the RefSeq _D. melanogaster_ assembly. We will use the genome annotation file (GTF format) to extract exon anotation and splice junctions, then use the genome FASTA file to build the index.
+Once we obtain the adapter trimmed reads, we are now ready to map the sRNA reads to the genome. We will use `hisat2` for alignment, which first requires generating an index of the RefSeq _D. melanogaster_ assembly. We will use the genome annotation file (GTF format) to extract exon coordinates and splice junctions, then use the genome FASTA file to build the index.
 
+Extract exon coordinates and splice sites:
 ```
-## Extract exon coordinates and splice sites
-
 extract_exons.py GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.gtf > exons.txt
 
 extract_splice_sites.py GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.gtf > ss.txt
+```
 
-
-## Build the genome index:
-
- hisat2-build --exon exons.txt --ss ss.txt GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna Dmel_REfSeq_tran
+Build the genome index:
+```
+hisat2-build --exon exons.txt --ss ss.txt GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.fna Dmel_REfSeq_tran
 ```
 
 Now we are ready to map the sRNA reads to the genome:
 
 ```
-## Align reads to the genome
-
 hisat2 -U SRR23316511_cutadapt.fastq -x Dmel_REfSeq_tran --rna-strandness R | samtools sort -@ 8 -o SRR23316511_m10.bam
 
 ```
@@ -78,22 +74,21 @@ Options:
 
 ```
 
-The following steps will accomplish the sirna discovery portion:
+The following steps will accomplish the sirna discovery portion.
 
+Create a folder to place the alignment BAM file in:
 ```
-## Create a folder to place the alignment BAM file in
-
 mkdir BAMS
 mv SRR23316511_m10.bam BAMS/
+```
 
-
-## Activate the smalldisco Conda environment:
-
+Activate the `smalldisco` Conda environment:
+```
 conda activate smalldisco
+```
 
-
-## Run the siRNA discover step:
-
+Run the siRNA discovery step:
+```
 python smalldisco.py sirna -o sirna.bed -a GCF_000001215.4_Release_6_plus_ISO1_MT_genomic.gtf BAMs/
 
 ```
