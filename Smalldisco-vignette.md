@@ -176,3 +176,20 @@ total                             7              1              1
 
 The tailing result will be in the `tails.tsv` file, which will list the identified 3\` tail and the number of reads for each siRNA that contain that tail modification. If there are multiple samples within the bAM directory, the sample names will be specified in the last column.
 
+```
+sirna_Dmel_CG10045_01	A	12	SRR23316511
+sirna_Dmel_CG10045_01	AAA	1	SRR23316511
+sirna_Dmel_CG10045_01	T	1	SRR23316511
+sirna_Dmel_CG10045_03	A	1	SRR23316511
+sirna_Dmel_CG10243_01	A	6	SRR23316511
+sirna_Dmel_CG10245_01	A	3	SRR23316511
+sirna_Dmel_CG10245_05	A	2	SRR23316511
+sirna_Dmel_CG10245_05	G	2	SRR23316511
+sirna_Dmel_CG10245_07	AA	1	SRR23316511
+sirna_Dmel_CG10245_07	C	1	SRR23316511
+sirna_Dmel_CG10245_07	T	2	SRR23316511
+sirna_Dmel_CG10254_03	A	1	SRR23316511
+sirna_Dmel_CG10254_04	C	1	SRR23316511
+sirna_Dmel_CG10279_01	A	1	SRR23316511
+sirna_Dmel_CG10375_01	A	4	SRR23316511
+```
