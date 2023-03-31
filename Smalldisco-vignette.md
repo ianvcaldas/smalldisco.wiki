@@ -1,5 +1,14 @@
 We demonstrate the usage of smalldisco using publicly available sRNA data for _D. melanogaster_ ovaries (SRA accession SRR23316511).
 
+## Vignette dependencies:
+
+In addition to the main installation of `smalldiso`, the following programs are required to obtain and subsample the raw reads, trim adaptors, and map the reads to a reference genome:
+
+* [SRA-Toolkit](https://hpc.nih.gov/apps/sratoolkit.html)
+* [seqkit](https://bioinf.shenwei.me/seqkit/)
+* [cutadapt](https://cutadapt.readthedocs.io/en/stable/)
+* [hisat2](http://daehwankimlab.github.io/hisat2/)
+
 ## Read QC and alignment:
 
 Smalldisco takes alignment files in BAM format as input. Therefore, the user will first have to align their sRNA-Seq reads to a refrence genome. Here we will map sRNA-Seq reads from _Drosophila melanogaster_ ovaries to the [_D. melanogaster_ RefSeq assembly](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/215/GCF_000001215.4_Release_6_plus_ISO1_MT/). We first obtain the fastq data from the SRA using the [SRA toolkit](https://github.com/ncbi/sra-tools).
