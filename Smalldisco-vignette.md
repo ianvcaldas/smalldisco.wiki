@@ -1,28 +1,28 @@
 We demonstrate the usage of smalldisco using publicly available sRNA data for _D. melanogaster_ ovaries (SRA accession SRR23316511).
 
+## Quick installation test:
+
+To quickly test that `smalldisco` is installed properly, you can execute the test bash script in the `example` folder of the smalldisco repository, which will perform the siRNA discovery and tailing on a small subset of the _D. mel_ data. Skip to the next section (Vignette dependencies) for a detailed walk-through of an example analysis.
+
+```
+cd example/
+bash disco_test.sh
+```
+
 ## Vignette dependencies:
 
 In addition to the main installation of `smalldiso`, the following programs are required to obtain and subsample the raw reads, trim adaptors, and map the reads to a reference genome:
 
-* [SRA-Toolkit](https://hpc.nih.gov/apps/sratoolkit.html)
-* [seqkit](https://bioinf.shenwei.me/seqkit/)
+* [SRA-Toolkit](https://hpc.nih.gov/apps/sratoolkit.html) (only needed to install the example data)
 * [cutadapt](https://cutadapt.readthedocs.io/en/stable/)
 * [hisat2](http://daehwankimlab.github.io/hisat2/)
 
-## Quick installation test:
-
-To quickly test that the dependencies and `smalldisco` are installed properly, you can execute the test bash script in the `example` folder of the smalldisco repository, which will download the example reads, map them to the _D. mel_ reference, and perform the siRNA discovery and tailing. 
-
-
-```
-bash ./example/disco_test.sh
-```
 
 ## Read QC and alignment:
 
 Smalldisco takes alignment files in BAM format as input. Therefore, the user will first have to align their sRNA-Seq reads to a refrence genome. Here we will map sRNA-Seq reads from _Drosophila melanogaster_ ovaries to the [_D. melanogaster_ RefSeq assembly](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/215/GCF_000001215.4_Release_6_plus_ISO1_MT/). We first obtain the fastq data from the SRA using the [SRA toolkit](https://github.com/ncbi/sra-tools).
 
-Fetch and extract the read fastq file:
+Fetch and extract the read fastq file (skip if using your own reads):
 ```
 prefetch SRR23316511
 
