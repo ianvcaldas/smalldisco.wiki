@@ -11,11 +11,11 @@ In addition to the main installation of `smalldiso`, the following programs are 
 
 ## Quick installation test:
 
-To quickly test that the dependencies and `smalldisco` are installed properly, you can execute the test bash script that will download the example reads, map them to the _D. mel_ reference, and perform the siRNA discovery and tailing.
+To quickly test that the dependencies and `smalldisco` are installed properly, you can execute the test bash script in the `example` folder of the smalldisco repository, which will download the example reads, map them to the _D. mel_ reference, and perform the siRNA discovery and tailing. 
 
 
 ```
-disco_test.sh
+bash ./example/disco_test.sh
 ```
 
 ## Read QC and alignment:
