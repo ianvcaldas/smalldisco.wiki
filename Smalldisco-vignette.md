@@ -9,6 +9,15 @@ In addition to the main installation of `smalldiso`, the following programs are 
 * [cutadapt](https://cutadapt.readthedocs.io/en/stable/)
 * [hisat2](http://daehwankimlab.github.io/hisat2/)
 
+## Quick installation test:
+
+To quickly test that the dependencies and `smalldisco` are installed properly, you can execute the test bash script that will download the example reads, map them to the _D. mel_ reference, and perform the siRNA discovery and tailing.
+
+
+```
+disco_test.sh
+```
+
 ## Read QC and alignment:
 
 Smalldisco takes alignment files in BAM format as input. Therefore, the user will first have to align their sRNA-Seq reads to a refrence genome. Here we will map sRNA-Seq reads from _Drosophila melanogaster_ ovaries to the [_D. melanogaster_ RefSeq assembly](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/215/GCF_000001215.4_Release_6_plus_ISO1_MT/). We first obtain the fastq data from the SRA using the [SRA toolkit](https://github.com/ncbi/sra-tools).
